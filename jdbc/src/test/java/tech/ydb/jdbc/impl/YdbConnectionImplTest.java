@@ -848,7 +848,7 @@ public class YdbConnectionImplTest {
                 try (ResultSet rs = statement.executeQuery(query)) {
                     Assertions.assertFalse(rs.next());
 
-                    SQLWarning warnings = statement.getWarnings();
+                    SQLWarning warnings = statement.getWarnings().getNextWarning();
                     Assertions.assertNotNull(warnings);
 
                     // The position of the issue depends on the YDB version
